@@ -7,7 +7,16 @@ export const phrases = [
     notes: [60, 62, 64, null, 67, 64, 62, 60],
     takes: [
       { id: "willow-first", name: "第一遍", recordedA4: 442, offsets: [4, -27, 20, null, 36, 6, -16, -8] },
-      { id: "willow-second", name: "第二遍", recordedA4: 442, offsets: [5, -7, 8, null, 14, 10, -4, 0] }
+      { id: "willow-second", name: "第二遍", recordedA4: 442, offsets: [5, -7, 8, null, 14, 10, -4, 0] },
+      // 换拍拖长示范：第 2 拍（D4）的前音越过 1.20 s 拍线唱到约 1.50 s，
+      // 第 3 拍（E4）延迟到约 1.52 s 才进入。默认拍线会把长音尾误判给第 3 拍。
+      {
+        id: "willow-overhang",
+        name: "前音拖长 · 换拍示范",
+        recordedA4: 442,
+        offsets: [4, -18, 12, null, 30, 8, -14, -6],
+        overhang: { after: 1, extend: 0.3, nextDelay: 0.3 }
+      }
     ]
   },
   {

@@ -39,8 +39,18 @@ export function takeSignal(phrase, take) {
   for (let frame = 0; frame < pcm.length; frame++) pcm[frame] = 0.004 * noise();
   for (const beat of score) {
     if (beat.targetHz === null || take.silent?.includes(beat.index)) continue;
-    const from = beat.start + 0.024;
-    const to = beat.end - 0.047;
+    let from = beat.start + 0.024;
+    let to = beat.end - 0.047;
+    // 教学场景：某拍（overhang.after）的前音在换拍处被唱长，越过拍线
+    // extend 秒；后一拍的起音相应推迟 nextDelay 秒，于是原分界把长音尾
+    // 错误地算进后一拍。拍线调整功能就是为这种情况设计的。
+    const overhang = take.overhang;
+    if (overhang && beat.index === overhang.after) {
+      to = beat.end + (overhang.extend ?? 0.25);
+    }
+    if (overhang && beat.index === overhang.after + 1) {
+      from = beat.start + (overhang.nextDelay ?? overhang.extend ?? 0.25) + 0.024;
+    }
     const pitch = beat.targetHz * 2 ** (take.offsets[beat.index] / 1200);
     let phase = 0;
     for (let frame = Math.ceil(from * sampleRate); frame < Math.ceil(to * sampleRate); frame++) {

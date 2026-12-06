@@ -2,7 +2,7 @@ import { beatAt } from "../score/phrases.mjs";
 
 export const centsBetween = (hz, target) => 1200 * Math.log2(hz / target);
 
-function median(values) {
+export function median(values) {
   const sorted = values.slice().sort((left, right) => left - right);
   const mid = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
@@ -85,6 +85,8 @@ export function gradeTake(signal, score) {
     track,
     beats: beats.map(({ frames, voiced, deviations, ...beat }) => ({
       ...beat,
+      frameCount: frames,
+      voicedFrames: voiced,
       coverage: frames ? voiced / frames : 0,
       cents: deviations.length ? median(deviations) : null,
       status: beat.targetHz === null ? "rest" : deviations.length ? "voiced" : "missing"

@@ -45,6 +45,7 @@ figure { margin-bottom: .8rem; background: #f1f6f2; border: 1px solid var(--line
 #plot-label { font-size: .83rem; font-weight: 750; }
 #plot-label span, figcaption { font-size: .75rem; font-weight: 400; color: #355751; }
 canvas { display: block; width: 100%; height: 11.5rem; }
+#trace { touch-action: pan-y; }
 .beats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .5rem; }
 .beat { display: grid; gap: .15rem; text-align: left; }
 .beat small { font-size: .73rem; }
@@ -54,6 +55,67 @@ canvas { display: block; width: 100%; height: 11.5rem; }
 .beat[data-playing="true"] { outline: 2px solid #b65a38; outline-offset: 1px; }
 .focus { margin-top: .7rem; font-size: .84rem; min-height: 1.2rem; }
 .compare { margin-top: .8rem; max-width: 18rem; }
+
+/* 单条拍线调整 */
+.boundary-editor {
+  margin-top: .9rem;
+  padding: .8rem .9rem;
+  border: 1px solid #d8c3b4;
+  border-radius: .8rem;
+  background: #fdf6f0;
+}
+.boundary-head h3 { font-size: .98rem; color: #7c3a22; }
+.boundary-head p { margin-top: .3rem; font-size: .78rem; line-height: 1.5; color: #6b574c; }
+.boundary-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .55rem .8rem;
+  margin-top: .65rem;
+}
+.boundary-controls label { font-size: .78rem; }
+.boundary-select-label select { min-height: 2.5rem; max-width: 100%; }
+.boundary-range-label { flex: 1 1 220px; min-width: 200px; }
+.boundary-range-row { display: flex; align-items: center; gap: .45rem; }
+#boundary-range { flex: 1 1 auto; min-width: 110px; accent-color: #c2572f; min-height: 2.2rem; }
+.boundary-number { width: 5.6rem; min-height: 2.5rem; padding: .35rem .45rem; }
+.boundary-range-row > span { font-size: .8rem; color: #6b574c; }
+.boundary-readout {
+  flex: 1 1 100%;
+  font-size: .82rem;
+  font-weight: 700;
+  color: #7c3a22;
+  font-variant-numeric: tabular-nums;
+  min-height: 1.2rem;
+}
+.boundary-controls button { min-height: 2.5rem; font-size: .82rem; padding: .4rem .7rem; }
+#boundary-suggest { border-color: #c2572f; color: #8a3d22; }
+#boundary-reset { background: #fff; }
+.boundary-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .55rem; margin-top: .6rem; }
+.boundary-card {
+  border: 1px solid #ddc9bb;
+  border-radius: .65rem;
+  background: #fffdf9;
+  padding: .55rem .7rem;
+  display: grid;
+  gap: .2rem;
+  font-size: .82rem;
+}
+.boundary-card[data-evidence="none"] { border-color: #c98a72; background: #fdf1ec; }
+.boundary-card[data-evidence="weak"] { border-color: #d8b27a; background: #fdf7ec; }
+.boundary-card h4 { margin: 0; font-size: .86rem; color: #5d3a2a; display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.boundary-card .boundary-cents { font-weight: 800; font-variant-numeric: tabular-nums; }
+.boundary-card .boundary-cents[data-tone="bad"] { color: var(--warm); }
+.boundary-card .boundary-cents[data-tone="ok"] { color: #225849; }
+.boundary-card .boundary-status { font-weight: 750; color: #9a4129; }
+.boundary-card .boundary-before { color: #6b7d75; font-size: .76rem; font-variant-numeric: tabular-nums; }
+.boundary-card .boundary-reason { color: #8a4a33; font-size: .76rem; line-height: 1.45; }
+.boundary-card .boundary-meta { color: #6b574c; font-size: .74rem; font-variant-numeric: tabular-nums; }
+.boundary-notice { margin-top: .55rem; font-size: .8rem; line-height: 1.55; color: #5d3a2a; }
+.boundary-notice:empty { display: none; }
+.boundary-editor[data-readonly="true"] .boundary-controls :is(select, input, button:not(#boundary-play-left):not(#boundary-play-right)) { opacity: .6; }
+.beat[data-evidence="none"] strong { color: #9a4129; }
+.beat .beat-reason { color: #9a4129; }
 .journal { margin-top: 1rem; }
 .journal ul { margin: .65rem 0 0; padding: 0; list-style: none; }
 .journal li { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; padding-block: .55rem; border-bottom: 1px solid var(--line); font-size: .85rem; }
