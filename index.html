@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153634">
+  <title>Pitchloom · 分句音准练习</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/src/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap brand"><span class="mark" aria-hidden="true">∿</span><div>Pitchloom<span>分句音准练习</span></div></div>
+  </header>
+  <main class="wrap">
+    <nav class="studio-nav" aria-label="独立练习工具">
+      <button type="button" data-room="ear">练耳</button>
+      <button type="button" data-room="melody">旋律卡</button>
+      <button type="button" data-room="scale">音阶与音域</button>
+      <button type="button" data-room="listening">录音电平</button>
+      <button type="button" data-room="plan">练习计划</button>
+      <button type="button" data-room="pulse">节拍与测速</button>
+      <button type="button" data-room="focus">专注计时</button>
+    </nav>
+    <div class="setup">
+      <section aria-labelledby="practice-title">
+        <h1 id="practice-title">练习台</h1>
+        <div class="fields">
+          <label>乐句<select id="phrase"></select></label>
+          <label>录音<select id="take"></select></label>
+        </div>
+      </section>
+      <section class="calibration" aria-labelledby="calibration-title">
+        <h2 id="calibration-title">校准背景基准音</h2>
+        <label>背景样本<select id="background"></select></label>
+        <div class="actions">
+          <button type="button" id="hear-reference">听背景</button>
+          <button type="button" id="measure" class="primary">测量 A4</button>
+          <button type="button" id="reset">用 440 Hz</button>
+        </div>
+        <output id="reference-value" aria-live="polite"></output>
+        <p id="notice" role="status"></p>
+      </section>
+    </div>
+    <section class="workbench" aria-labelledby="review-title">
+      <header class="review-heading">
+        <div>
+          <p id="working-mode"></p>
+          <h2 id="review-title">乐句反馈</h2>
+          <p id="summary"></p>
+        </div>
+        <button id="play-all" class="primary" type="button">播放整句</button>
+      </header>
+      <div class="toolbar">
+        <button id="play-beat" type="button">复听选中拍</button>
+        <button id="play-guide" type="button">听目标和节拍</button>
+        <button id="stop" type="button">停止</button>
+        <output id="play-position"></output>
+      </div>
+      <figure>
+        <div id="plot-label">音分误差 <span>· ±15 音分为参考区间</span></div>
+        <canvas id="trace" role="img" aria-label="按拍绘制音分误差，数值同时列在下方"></canvas>
+        <figcaption>横轴为录音秒数。缺测拍和休止拍在逐拍卡中标出。</figcaption>
+      </figure>
+      <div id="beat-cards" class="beats" aria-label="逐拍结果"></div>
+      <p id="selected-beat" class="focus"></p>
+      <label class="compare">对照同乐句的另一遍<select id="compare"></select></label>
+      <div class="actions">
+        <button id="save" type="button">保存复听点</button>
+        <button id="download" type="button">下载逐拍 CSV</button>
+        <button id="back-to-work" type="button" hidden>回到练习台</button>
+      </div>
+    </section>
+    <section class="journal" aria-labelledby="journal-title">
+      <h2 id="journal-title">本机复听记录</h2>
+      <ul id="journal"></ul>
+    </section>
+  </main>
+  <dialog id="studio" class="studio"></dialog>
+</body>
+</html>
